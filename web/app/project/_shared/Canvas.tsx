@@ -59,7 +59,7 @@ const Canvas = ({
     if (!doc) throw new Error("iframe doc not ready");
 
     // wait fonts if possible
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+     
     if (doc.fonts?.ready) await doc.fonts.ready;
 
     // let iconify/tailwind apply
