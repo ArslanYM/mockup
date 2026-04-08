@@ -51,10 +51,10 @@ const ProjectCanvasPlayground = () => {
 
   useEffect(() => {
     if (projectDetail && screenConfig && screenConfig.length == 0) {
-      // eslint-disable-next-line react-hooks/immutability
+       
       generateScreenConfig();
     } else if (projectDetail && screenConfig) {
-      // eslint-disable-next-line react-hooks/immutability
+       
       GenerateScreenUIUX();
     }
   }, [screenConfig]);
