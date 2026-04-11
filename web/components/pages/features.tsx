@@ -59,25 +59,25 @@ export function FeaturesSection() {
     },
   ];
   return (
-    <>
-      <div className="flex flex-col justify-center text-center py-30">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+    <div className="w-full px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="flex flex-col justify-center text-center py-20 sm:py-24">
+        <div className="space-y-4">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-neutral-900 to-neutral-500 dark:from-neutral-100 dark:to-neutral-500">
             Packed with thousands of features
           </h1>
-          <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl">
+          <p className="mx-auto max-w-[600px] text-muted-foreground text-lg md:text-xl font-medium">
             From Image generation to video generation, Everything AI has APIs
             for literally everything. It can even create this website copy for
             you.
           </p>
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  relative z-10 py-10 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 max-w-7xl mx-auto rounded-3xl border border-neutral-200/50 dark:border-neutral-800/50 overflow-hidden shadow-2xl">
         {features.map((feature, index) => (
           <Feature key={feature.title} {...feature} index={index} />
         ))}
       </div>
-    </>
+    </div>
   );
 }
 

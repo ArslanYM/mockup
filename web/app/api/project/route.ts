@@ -41,6 +41,10 @@ export async function GET(req: NextRequest) {
   const projectId = await req.nextUrl.searchParams.get("projectId");
   const user = await currentUser();
 
+  if (!user || !user.primaryEmailAddress) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     if (!projectId) {
       const result = await db

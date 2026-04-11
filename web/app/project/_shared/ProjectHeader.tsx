@@ -44,22 +44,22 @@ export function ProjectHeader({}) {
           <span className="mr-6 text-xl font-semibold">{"Mockup"}</span>
         </a>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="flex items-center gap-3">
           <ModeToggle />
           <Button
             disabled={loading}
-            className="cursor-pointer"
+            className="cursor-pointer shadow-sm rounded-full bg-blue-600 hover:bg-blue-700"
             onClick={saveChanges}
+            size="sm"
           >
             {loading ? (
               <>
-                {" "}
-                <Loader className="animate-spin" /> Saving...
+                <Loader className="animate-spin size-4 mr-1.5" /> <span className="hidden sm:inline">Saving...</span>
               </>
             ) : (
               <>
-                <Save />
-                Save{" "}
+                <Save className="size-4 mr-1.5" />
+                <span>Save</span>
               </>
             )}
           </Button>
