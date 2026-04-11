@@ -4,19 +4,28 @@ import axios from "axios";
 import { UserDetailContext } from "./context/UserDetailContext";
 import { SettingContext } from "./context/SettingContext";
 import { RefreshDataContext } from "./context/RefreshDataContext";
+import { useUser } from "@clerk/nextjs";
 
 function Provider({ children }: any) {
   const [userDetail, setUserDetail] = useState();
   const [settingDetail, setSettingDetail] = useState();
   const [refreshData, setRefreshData] = useState();
+  const { user } = useUser();
+
   const CreateNewUser = async () => {
-    const result = await axios.post("/api/user", {});
-    setUserDetail(result?.data);
+    try {
+      const result = await axios.post("/api/user", {});
+      setUserDetail(result?.data);
+    } catch (err) {
+      console.error("Failed to authenticate user route:", err);
+    }
   };
 
   useEffect(() => {
-    CreateNewUser();
-  }, []);
+    if (user) {
+      CreateNewUser();
+    }
+  }, [user]);
 
   return (
     <div>

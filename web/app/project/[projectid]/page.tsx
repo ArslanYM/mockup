@@ -99,29 +99,35 @@ const ProjectCanvasPlayground = () => {
   return (
     <div>
       <ProjectHeader />
-      <div className="flex  ">
-        {
-          <div className="left-1/2 top-20 absolute  items-center">
-            {loading && <LoaderFive text={loadingMsg} />}
+      <div className="flex flex-col md:flex-row h-[calc(100vh-64px)] overflow-hidden relative">
+        {loading && (
+          <div className="absolute inset-x-0 top-20 flex justify-center z-50 pointer-events-none">
+            <LoaderFive text={loadingMsg} />
           </div>
-        }
-        {/* settings */}
-        {projectDetail ? (
-          <SectionSettings
-            projectDetail={projectDetail}
-            screenDescription={screenConfig[0]?.screenDescription}
-            takeScreenshot={() => setTakeScreenshot(Date.now())}
-          />
-        ) : (
-          <Loader className="animate-spin" />
         )}
+        {/* settings */}
+        <div className="w-full md:w-auto h-auto md:h-full z-10 shrink-0">
+          {projectDetail ? (
+            <SectionSettings
+              projectDetail={projectDetail}
+              screenDescription={screenConfig[0]?.screenDescription}
+              takeScreenshot={() => setTakeScreenshot(Date.now())}
+            />
+          ) : (
+            <div className="flex items-center justify-center p-10 w-full md:w-[300px] border-b md:border-r h-full">
+              <Loader className="animate-spin text-blue-500" />
+            </div>
+          )}
+        </div>
         {/* canvas */}
-        <Canvas
-          projectDetail={projectDetail}
-          screenConfig={screenConfig}
-          loading={loading}
-          takeScreenshot={takeScreenshot}
-        />
+        <div className="flex-1 w-full h-[50vh] md:h-full relative z-0">
+          <Canvas
+            projectDetail={projectDetail}
+            screenConfig={screenConfig}
+            loading={loading}
+            takeScreenshot={takeScreenshot}
+          />
+        </div>
       </div>
     </div>
   );

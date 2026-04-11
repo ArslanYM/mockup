@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "pk_test_ZGV2ZWxvcGVkLXN3aW5lLTcxLmNsZXJrLmFjY291bnRzLmRldiQ"}>
-      <html lang="en" className={jetbrainsMono.variable}>
+      <html lang="en" className={jetbrainsMono.variable} suppressHydrationWarning>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >

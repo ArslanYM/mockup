@@ -87,46 +87,59 @@ export function Header({
         <div className="hidden items-center gap-4 md:flex">
           <ModeToggle />
           <SignedIn>
-            {/* <Button asChild>
-              <Link href={currentGetStartedHref}>{"Get Started"}</Link>
-            </Button> */}
             <UserButton />
           </SignedIn>
           <SignedOut>
-            <Button variant="ghost" asChild>
-              <SignInButton mode="modal"></SignInButton>
+            <Button variant="outline" className="rounded-full shadow-sm" asChild>
+              <SignInButton mode="modal">Log in</SignInButton>
+            </Button>
+            <Button className="rounded-full shadow-sm bg-blue-600 hover:bg-blue-700" asChild>
+              <SignInButton mode="modal">Get Started</SignInButton>
             </Button>
           </SignedOut>
         </div>
-        {/* //TODO: fix mobile navigation */}
         {/* Mobile Navigation */}
         <Sheet>
           <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="size-5" />
+            <Button variant="ghost" size="icon" className="active:scale-95 transition-transform">
+              <Menu className="size-6" />
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right">
-            <div className="mt-8 flex flex-col gap-4">
-              {currentNavigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <hr className="my-4" />
-              <Button variant="ghost" asChild className="justify-start">
-                <Link href={currentLoginHref}>{currentLoginText}</Link>
-              </Button>
-              <Button asChild>
-                <Link href={currentGetStartedHref}>
-                  {currentGetStartedText}
-                </Link>
-              </Button>
+          <SheetContent side="right" className="flex flex-col border-l border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-black/90 backdrop-blur-xl w-[300px]">
+            <div className="mt-8 flex flex-col gap-6">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xl font-bold">Menu</span>
+                <ModeToggle />
+              </div>
+              <div className="flex flex-col gap-4">
+                {currentNavigation.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className="text-lg font-medium text-neutral-600 dark:text-neutral-300 transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+              <hr className="my-4 border-neutral-200 dark:border-neutral-800" />
+              <div className="flex flex-col gap-3">
+                <SignedIn>
+                  <div className="flex items-center gap-3 p-2 bg-neutral-100 dark:bg-neutral-900 rounded-xl">
+                    <UserButton />
+                    <span className="text-sm font-medium">My Account</span>
+                  </div>
+                </SignedIn>
+                <SignedOut>
+                  <Button variant="outline" className="w-full justify-center rounded-xl h-12" asChild>
+                    <SignInButton mode="modal">Log in</SignInButton>
+                  </Button>
+                  <Button className="w-full justify-center rounded-xl h-12 bg-blue-600 hover:bg-blue-700" asChild>
+                    <SignInButton mode="modal">Get Started</SignInButton>
+                  </Button>
+                </SignedOut>
+              </div>
             </div>
           </SheetContent>
         </Sheet>
